@@ -28,8 +28,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'])){
         }
     }
 }
+//Listagem (Read)
 
-$tarefas = $pdo->query("SELECT * FROM tarefas ORDER BY id DESC") -> fetchAll(PDO::FETCH_ASSOC);
+//$tarefas = $pdo->query("SELECT id, nome, status, data_criacao FROM tarefas ORDER BY data_Criacao DESC") -> fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -53,11 +54,24 @@ $tarefas = $pdo->query("SELECT * FROM tarefas ORDER BY id DESC") -> fetchAll(PDO
     </form>
 
     <table>
-        <tr> 
-            <th>ID</th>
-            <th>Tarefa</th>
-            <th>Ações</th>
-        </tr>
+        <thead>
+            <tr> 
+                <th>ID</th>
+                <th>Tarefa</th>
+                <th>Status</th>
+                <th>Criado em</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($tarefas as $tarefa): ?>
+                <tr>
+                    <td><?= $tarefa['id']?></td>
+                    <td><?= htmlspecialchars($tarefa['nome'])?></td>
+                    <td><span class="status-pendente"><?= $tarefa['status']?> </span></td>
+                    <td><?= date('d/m/Y')?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
     </table>
 </body>
 </html>
